@@ -9,6 +9,7 @@ export default function Header() {
   const { cart, wishlist, setIsCartOpen, setIsWishlistOpen, setIsProfileOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const isHomePage = pathname === '/';
 
@@ -41,7 +42,7 @@ export default function Header() {
   const iconBgHoverClass = scrolled ? 'hover:bg-gray-50' : (isHomePage ? 'hover:bg-white/10' : 'hover:bg-gray-50');
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 flex flex-col transition-all duration-500 ease-in-out animate-fade-in-up font-[family-name:var(--font-playfair)] overflow-hidden ${scrolled ? 'bg-white/70 backdrop-blur-xl shadow-md border-b border-white/30' : 'bg-transparent shadow-none border-b border-transparent'}`}>
+    <header className={`fixed top-0 left-0 w-full z-50 flex flex-col transition-all duration-500 ease-in-out animate-fade-in-up font-[family-name:var(--font-playfair)] ${isMobileMenuOpen ? 'bg-white' : (scrolled ? 'bg-white/90 backdrop-blur-xl shadow-md border-b border-white/30' : 'bg-transparent shadow-none border-b border-transparent')}`}>
       {/* Top Black Bar */}
       <div className={`bg-[#1a1a1a] text-white text-[10px] font-medium py-2.5 px-6 sm:px-12 hidden md:flex justify-between items-center transition-all duration-300 ${scrolled ? 'h-0 py-0 opacity-0' : 'opacity-100'}`}>
         <div className="flex items-center space-x-6 text-gray-300">
@@ -65,10 +66,10 @@ export default function Header() {
       </div>
 
       {/* Main Bar */}
-      <div className={`w-full px-8 sm:px-14 flex items-center justify-between transition-all duration-300 ${scrolled ? 'py-4' : 'py-6'}`}>
+      <div className={`w-full px-4 sm:px-8 xl:px-14 flex items-center justify-between transition-all duration-300 ${scrolled || isMobileMenuOpen ? 'py-4' : 'py-5 sm:py-6'}`}>
         {/* Logo */}
-        <Link href="/" className="flex-shrink-0 mr-8 transform hover:scale-105 transition-transform duration-300">
-          <img src="/logo.png" alt="The LED Plus Logo" className="h-8 sm:h-10 w-auto object-contain" />
+        <Link href="/" className="flex-shrink-0 mr-4 sm:mr-8 transform hover:scale-105 transition-transform duration-300 z-50">
+          <img src="/logo.png" alt="The LED Plus Logo" className={`w-auto object-contain transition-all duration-300 ${scrolled || isMobileMenuOpen ? 'h-7 sm:h-8 filter invert-0' : (isHomePage ? 'h-8 sm:h-10 brightness-0 invert' : 'h-8 sm:h-10')}`} />
         </Link>
         
         {/* Nav Links (Integrated) */}
@@ -113,10 +114,10 @@ export default function Header() {
         </div>
 
         {/* Icons */}
-        <div className="flex items-center space-x-3 flex-shrink-0">
-          <button onClick={() => setIsProfileOpen(true)} className={`relative group p-2 rounded-full transition-colors duration-300 ${iconBgHoverClass}`}>
-            <svg className={`w-5 h-5 transition-colors duration-300 ${iconColorClass}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-            <span className="absolute top-10 left-1/2 -translate-x-1/2 bg-[#1a1a1a] text-white text-[10px] py-1 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50">
+        <div className="flex items-center space-x-1 sm:space-x-3 flex-shrink-0 z-50">
+          <button onClick={() => setIsProfileOpen(true)} className={`relative group p-2 rounded-full transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900 hover:bg-gray-100' : iconBgHoverClass}`}>
+            <svg className={`w-5 h-5 sm:w-5 sm:h-5 transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900' : iconColorClass}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            <span className="hidden sm:block absolute top-10 left-1/2 -translate-x-1/2 bg-[#1a1a1a] text-white text-[10px] py-1 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50">
               Sign In
             </span>
           </button>
@@ -138,10 +139,46 @@ export default function Header() {
             <span className={`absolute top-1 right-0 ${cartCount > 0 ? 'bg-[#1a1a1a] text-white' : 'bg-gray-200 text-gray-500'} text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold shadow-sm transition-colors duration-300 border border-white`}>
               {cartCount > 0 ? cartCount : '0'}
             </span>
-            <span className="absolute top-10 left-1/2 -translate-x-1/2 bg-[#1a1a1a] text-white text-[10px] py-1 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50">
+            <span className="hidden sm:block absolute top-10 left-1/2 -translate-x-1/2 bg-[#1a1a1a] text-white text-[10px] py-1 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50">
               Cart
             </span>
           </button>
+          
+          {/* Mobile Menu Toggle */}
+          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className={`xl:hidden p-2 relative group rounded-full transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900 hover:bg-gray-100' : iconBgHoverClass}`}>
+            <svg className={`w-5 h-5 transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900' : iconColorClass}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      <div className={`fixed inset-0 bg-white z-40 transition-transform duration-500 xl:hidden ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="pt-[100px] px-8 pb-8 h-full overflow-y-auto flex flex-col font-[family-name:var(--font-montserrat)]">
+          <nav className="flex flex-col space-y-6 text-xl font-[family-name:var(--font-playfair)] font-bold text-[#1a1a1a]">
+            {['Indoor', 'Outdoor', 'Chandeliers', 'Signs', 'Past Projects', 'Catalogue'].map((item) => {
+              let targetHref = `/collections/${item.toLowerCase().replace(' ', '-')}`;
+              if (item === 'Catalogue') targetHref = '/catalogue';
+              if (item === 'Past Projects') targetHref = '/past-projects';
+              return (
+                <Link 
+                  key={item} 
+                  href={targetHref} 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="border-b border-gray-100 pb-4 hover:text-[#a87b51] transition-colors"
+                >
+                  {item}
+                </Link>
+              );
+            })}
+          </nav>
+          
+          <div className="mt-12 text-sm text-gray-500 font-medium">
+            <div className="mb-4 text-[#a87b51] uppercase tracking-widest font-bold text-xs">Contact Us</div>
+            <p className="mb-2">(404) 314-8488</p>
+            <p className="mb-2">THELEDPLUS@GMAIL.COM</p>
+          </div>
         </div>
       </div>
     </header>

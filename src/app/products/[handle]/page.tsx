@@ -71,21 +71,21 @@ export default function ProductDetailPage({ params }: { params: Promise<{ handle
   const favorited = isInWishlist(product.id);
 
   return (
-    <div className="bg-[#fcfcfc] min-h-screen pt-[160px] pb-24 font-[family-name:var(--font-montserrat)]">
-      <div className="max-w-[1400px] mx-auto px-8 sm:px-16">
+    <div className="bg-[#fcfcfc] min-h-screen pt-[120px] pb-16 sm:pt-[160px] sm:pb-24 font-[family-name:var(--font-montserrat)]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
         
         {/* Breadcrumbs */}
-        <nav className="text-[10px] text-gray-400 mb-12 tracking-widest uppercase font-bold">
+        <nav className="text-[9px] sm:text-[10px] text-gray-400 mb-8 sm:mb-12 tracking-widest uppercase font-bold overflow-x-auto whitespace-nowrap pb-2 scrollbar-hide">
           <Link href="/" className="hover:text-[#a87b51] transition-colors">Home</Link>
-          <span className="mx-3">/</span>
+          <span className="mx-2 sm:mx-3">/</span>
           <Link href="/collections" className="hover:text-[#a87b51] transition-colors">Collections</Link>
-          <span className="mx-3">/</span>
+          <span className="mx-2 sm:mx-3">/</span>
           <span className="text-[#1a1a1a]">{product.title}</span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24">
           {/* Gallery */}
-          <div className="bg-[#f9f9f9] rounded-sm p-12 flex items-center justify-center border border-gray-100 h-[600px] relative group">
+          <div className="bg-[#f9f9f9] rounded-sm p-8 sm:p-12 flex items-center justify-center border border-gray-100 h-[400px] sm:h-[500px] lg:h-[600px] relative group overflow-hidden">
             <img 
               src={imageUrl} 
               alt={product.title} 
@@ -106,38 +106,38 @@ export default function ProductDetailPage({ params }: { params: Promise<{ handle
           </div>
 
           {/* Product Meta / Actions */}
-          <div className="flex flex-col pt-4">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a87b51] mb-5">
+          <div className="flex flex-col pt-0 lg:pt-4">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a87b51] mb-3 sm:mb-5">
               {product.vendor || 'The LED Plus'}
             </span>
-            <h1 className="text-4xl sm:text-5xl font-[family-name:var(--font-playfair)] text-[#1a1a1a] mb-6 leading-tight tracking-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-playfair)] text-[#1a1a1a] mb-3 sm:mb-6 leading-tight tracking-tight">
               {product.title}
             </h1>
             
-            <div className="text-3xl font-bold text-[#1a1a1a] mb-12 tracking-tight">
+            <div className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-8 sm:mb-12 tracking-tight">
               ${price}
             </div>
 
             {/* Quantity and Cart */}
-            <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-14">
-              <div className="flex items-center border border-gray-200 rounded-sm bg-white h-[56px]">
+            <div className="flex flex-row space-x-3 sm:space-x-4 mb-10 sm:mb-14 h-[56px]">
+              <div className="flex items-center border border-gray-200 rounded-sm bg-white h-full w-[120px] sm:w-[140px] shrink-0">
                 <button 
                   onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                  className="px-6 h-full text-gray-400 hover:text-[#1a1a1a] transition-colors flex items-center justify-center"
+                  className="w-10 sm:flex-1 h-full text-gray-400 hover:text-[#1a1a1a] transition-colors flex items-center justify-center border-r border-gray-100"
                 >
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" /></svg>
                 </button>
-                <span className="w-10 text-center text-[#1a1a1a] font-bold text-sm">{quantity}</span>
+                <span className="flex-1 text-center text-[#1a1a1a] font-bold text-sm">{quantity}</span>
                 <button 
                   onClick={() => setQuantity(q => q + 1)}
-                  className="px-6 h-full text-gray-400 hover:text-[#1a1a1a] transition-colors flex items-center justify-center"
+                  className="w-10 sm:flex-1 h-full text-gray-400 hover:text-[#1a1a1a] transition-colors flex items-center justify-center border-l border-gray-100"
                 >
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
                 </button>
               </div>
               <button 
                 onClick={() => addToCart(product, quantity)}
-                className="flex-1 bg-[#1a1a1a] hover:bg-[#a87b51] text-white text-[11px] font-bold tracking-[0.2em] uppercase h-[56px] px-8 rounded-sm transition-all duration-300 shadow-sm flex items-center justify-center"
+                className="flex-1 bg-[#1a1a1a] hover:bg-[#a87b51] text-white text-[10px] sm:text-[11px] font-bold tracking-[0.1em] sm:tracking-[0.2em] uppercase h-full px-2 sm:px-8 rounded-sm transition-all duration-300 shadow-sm flex items-center justify-center whitespace-nowrap"
               >
                 Add to Cart
               </button>

@@ -4,67 +4,68 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-light-gray border-t border-gray-200 pt-16 pb-8 mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+    <footer className="bg-[#1a1a1a] text-white pt-20 pb-10 border-t border-white/10 mt-16 font-[family-name:var(--font-montserrat)]">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           
-          <div className="col-span-1 md:col-span-1">
-            <Link href="/" className="text-2xl font-bold text-gray-900 tracking-tighter block mb-4">
-              <span className="text-primary">LED</span> PLUS
+          <div className="col-span-1">
+            <Link href="/" className="flex items-center mb-6">
+              <img src="/logo.png" alt="The LED Plus Logo" className="h-10 w-auto object-contain brightness-0 invert" />
             </Link>
-            <p className="text-gray-600 text-sm leading-relaxed">
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 font-medium">
               Premium commercial and residential LED lighting solutions across the USA.
-              Quality you can trust, prices you'll love.
+              Quality you can trust, performance you'll love.
             </p>
           </div>
           
           <div>
-            <h4 className="font-semibold text-gray-900 mb-4 uppercase text-sm tracking-wider">Shop</h4>
-            <ul className="space-y-3">
-              <li><Link href="/collections/indoor-lighting" className="text-gray-600 hover:text-primary transition-colors text-sm">Indoor Lighting</Link></li>
-              <li><Link href="/collections/outdoor-lighting" className="text-gray-600 hover:text-primary transition-colors text-sm">Outdoor Lighting</Link></li>
-              <li><Link href="/collections/led-panels" className="text-gray-600 hover:text-primary transition-colors text-sm">LED Panels</Link></li>
-              <li><Link href="/collections/sale" className="text-gray-600 hover:text-primary transition-colors text-sm">Clearance</Link></li>
+            <h4 className="font-bold text-white mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-2 inline-block">Shop</h4>
+            <ul className="space-y-4">
+              <li><Link href="/collections/indoor" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">Indoor Lighting</Link></li>
+              <li><Link href="/collections/outdoor" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">Outdoor Lighting</Link></li>
+              <li><Link href="/collections/signs" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">Custom Signs</Link></li>
+              <li><Link href="/collections/chandeliers" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">Chandeliers</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-gray-900 mb-4 uppercase text-sm tracking-wider">Customer Support</h4>
-            <ul className="space-y-3">
-              <li><Link href="/pages/contact-us" className="text-gray-600 hover:text-primary transition-colors text-sm">Contact Us</Link></li>
-              <li><Link href="/pages/shipping-returns" className="text-gray-600 hover:text-primary transition-colors text-sm">Shipping & Returns</Link></li>
-              <li><Link href="/pages/faq" className="text-gray-600 hover:text-primary transition-colors text-sm">FAQ</Link></li>
-              <li><Link href="/pages/track-order" className="text-gray-600 hover:text-primary transition-colors text-sm">Track Order</Link></li>
+            <h4 className="font-bold text-white mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-2 inline-block">Support</h4>
+            <ul className="space-y-4">
+              <li><Link href="/contact" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">Contact Us</Link></li>
+              <li><Link href="/shipping" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">Shipping & Returns</Link></li>
+              <li><Link href="/faq" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">FAQ</Link></li>
+              <li><Link href="/track" className="text-gray-400 hover:text-[#a87b51] transition-colors text-sm font-medium">Track Order</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-gray-900 mb-4 uppercase text-sm tracking-wider">Stay Connected</h4>
-            <p className="text-gray-600 text-sm mb-4">Subscribe to our newsletter for exclusive offers.</p>
-            <form className="flex" onSubmit={(e) => e.preventDefault()}>
+            <h4 className="font-bold text-white mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-2 inline-block">Newsletter</h4>
+            <p className="text-gray-400 text-sm mb-6 font-medium">Subscribe for exclusive offers and commercial updates.</p>
+            <form className="flex border border-white/20 rounded-sm overflow-hidden" onSubmit={(e) => e.preventDefault()}>
               <input 
                 type="email" 
-                placeholder="Your email address" 
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-sm"
+                placeholder="Email Address" 
+                className="flex-1 px-4 py-3 bg-white/5 text-white focus:outline-none focus:bg-white/10 text-sm font-medium transition-colors placeholder-gray-500 w-full"
               />
               <button 
                 type="submit" 
-                className="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-r-md text-sm font-medium transition-colors"
+                className="bg-[#a87b51] hover:bg-white hover:text-[#1a1a1a] text-white px-6 py-3 text-xs font-bold tracking-[0.1em] transition-colors uppercase whitespace-nowrap"
               >
-                Subscribe
+                Join
               </button>
             </form>
           </div>
 
         </div>
         
-        <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-500 text-sm mb-4 md:mb-0">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-center md:text-left">
+          <p className="text-gray-500 text-xs font-medium tracking-wide">
             &copy; {new Date().getFullYear()} The LED Plus. All rights reserved.
           </p>
-          <div className="flex space-x-4">
-             {/* Payment Icons Placeholder */}
-             <span className="text-gray-400 text-sm italic">Secure Checkout</span>
+          <div className="flex flex-wrap justify-center space-x-4 md:space-x-6 text-gray-500 text-xs font-bold tracking-widest uppercase">
+             <span>Secure Checkout</span>
+             <span className="hidden sm:inline">|</span>
+             <span>Fast USA Shipping</span>
           </div>
         </div>
       </div>
