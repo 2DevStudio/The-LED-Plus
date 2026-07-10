@@ -57,13 +57,13 @@ export default function Header() {
             THELEDPLUS@GMAIL.COM
           </span>
         </div>
-        <div className="text-gray-300 hover:text-white transition-colors cursor-pointer tracking-widest uppercase">
+        <Link href="/contact" className="text-gray-300 hover:text-white transition-colors cursor-pointer tracking-widest uppercase">
           Call for Bulk & Commercial Inquiries
-        </div>
-        <div className="flex items-center text-gray-300 hover:text-white transition-colors cursor-pointer tracking-wider">
+        </Link>
+        <Link href="/contact" className="flex items-center text-gray-300 hover:text-white transition-colors cursor-pointer tracking-wider">
           <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg> 
           We ship from USA Warehouse! Need Help?
-        </div>
+        </Link>
       </div>
 
       {/* Main Bar */}
@@ -116,12 +116,12 @@ export default function Header() {
 
         {/* Icons */}
         <div className="flex items-center space-x-1 sm:space-x-3 flex-shrink-0">
-          <button onClick={() => setIsProfileOpen(true)} className={`relative group p-2 rounded-full transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900 hover:bg-gray-100' : iconBgHoverClass}`}>
+          <Link href="/profile" className={`relative group p-2 rounded-full transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900 hover:bg-gray-100' : iconBgHoverClass}`} onClick={() => isMobileMenuOpen && setIsMobileMenuOpen(false)}>
             <svg className={`w-5 h-5 sm:w-5 sm:h-5 transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900' : iconColorClass}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
             <span className="hidden sm:block absolute top-10 left-1/2 -translate-x-1/2 bg-[#1a1a1a] text-white text-[10px] py-1 px-2.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50">
-              Sign In
+              Profile
             </span>
-          </button>
+          </Link>
           
           <button onClick={() => setIsWishlistOpen(true)} className={`relative group p-2 rounded-full transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900 hover:bg-gray-100' : iconBgHoverClass}`}>
             <svg className={`w-5 h-5 transition-colors duration-300 ${isMobileMenuOpen ? 'text-gray-900' : iconColorClass}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
@@ -178,7 +178,7 @@ export default function Header() {
           </nav>
           
           <div className="mt-16 text-sm text-gray-500 font-medium">
-            <div className="mb-6 text-[#a87b51] uppercase tracking-[0.2em] font-bold text-[10px]">Contact Us</div>
+            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="mb-6 text-[#a87b51] uppercase tracking-[0.2em] font-bold text-[10px] block hover:text-[#1a1a1a] transition-colors w-fit">Contact Us</Link>
             <a href="tel:4043148488" className="flex items-center mb-4 hover:text-[#1a1a1a] transition-colors">
               <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
               (404) 314-8488

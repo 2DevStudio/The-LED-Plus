@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import { StoreProvider } from "@/context/StoreContext";
 import CartDrawer from "@/components/CartDrawer";
 import WishlistDrawer from "@/components/WishlistDrawer";
-import ProfileModal from "@/components/ProfileModal";
 import Chatbot from "@/components/Chatbot";
 
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
@@ -35,7 +34,6 @@ export default function RootLayout({
           {/* Global Modals, Drawers & Chatbot */}
           <CartDrawer />
           <WishlistDrawer />
-          <ProfileModal />
           <Chatbot />
         </StoreProvider>
       </body>

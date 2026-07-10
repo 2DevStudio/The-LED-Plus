@@ -16,7 +16,7 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-[#fcfcfc] min-h-screen pt-[104px]">
       {/* Header Banner */}
       <div className="bg-gray-50 py-16 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -28,7 +28,8 @@ export default function ContactUs() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+        <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 p-8 sm:p-12 lg:p-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
           
           {/* Info Column */}
           <div>
@@ -153,6 +154,7 @@ export default function ContactUs() {
             )}
           </div>
 
+          </div>
         </div>
       </div>
     </div>
